@@ -3,3 +3,5 @@ originals/
 package.json
 package-lock.json
 *.tmp
+
+.vercel
