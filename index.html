@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>伞 - Galgame</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 游戏主容器 -->
+    <div id="game-container">
+        <!-- 背景图层 -->
+        <div id="background-layer"></div>
+
+        <!-- 黑屏过渡层 -->
+        <div id="fade-overlay"></div>
+
+        <!-- 对话框 -->
+        <div id="dialog-box">
+            <div id="dialog-text"></div>
+            <div id="dialog-indicator">▼</div>
+        </div>
+
+        <!-- 选项按钮容器 -->
+        <div id="choices-container">
+            <button id="choice-1" class="choice-btn"></button>
+            <button id="choice-2" class="choice-btn"></button>
+        </div>
+
+        <!-- 结局画面 -->
+        <div id="ending-container">
+            <div id="ending-gameover">GAME OVER</div>
+            <div id="ending-text"></div>
+            <button id="restart-btn">重新开始</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

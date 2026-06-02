@@ -1,0 +1,323 @@
+/* ========== 全局重置 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ========== 游戏主容器 ========== */
+#game-container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* ========== 背景图层 ========== */
+#background-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: background-image 0.1s ease;
+    z-index: 1;
+}
+
+/* ========== 黑屏过渡层 ========== */
+#fade-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+    transition: opacity 0.8s ease;
+}
+
+#fade-overlay.active {
+    opacity: 1;
+}
+
+/* ========== 对话框 ========== */
+#dialog-box {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    min-height: 160px;
+    padding: 24px 32px 20px 32px;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.75) 60%,
+        rgba(0, 0, 0, 0) 100%
+    );
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: pointer;
+    border-radius: 0;
+}
+
+#dialog-text {
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    letter-spacing: 0.05em;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    padding-bottom: 8px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+#dialog-indicator {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    text-align: right;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    animation: indicator-bounce 1.2s ease-in-out infinite;
+    padding-right: 4px;
+}
+
+@keyframes indicator-bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(6px); opacity: 1; }
+}
+
+/* 对话框隐藏状态 */
+#dialog-box.hidden {
+    display: none;
+}
+
+/* ========== 选项按钮 ========== */
+#choices-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 8;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+#choices-container.hidden {
+    display: none;
+}
+
+.choice-btn {
+    display: block;
+    min-width: 320px;
+    max-width: 500px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.65);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.04em;
+    line-height: 1.6;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+.choice-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.7);
+    transform: scale(1.04);
+    box-shadow: 0 0 24px rgba(255, 255, 255, 0.15);
+}
+
+.choice-btn:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+}
+
+/* ========== 结局画面 ========== */
+#ending-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 15;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+#ending-container.hidden {
+    display: none;
+}
+
+#ending-gameover {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.15em;
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.5),
+        0 0 60px rgba(255, 255, 255, 0.2);
+    animation: ending-fade-in 1s ease forwards;
+}
+
+#ending-text {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.06em;
+    line-height: 1.8;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+    animation: ending-fade-in 1s ease 0.3s forwards;
+    opacity: 0;
+    animation-fill-mode: forwards;
+    max-width: 90vw;
+}
+
+#restart-btn {
+    margin-top: 16px;
+    padding: 14px 48px;
+    font-size: 1.1rem;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.3s ease;
+    outline: none;
+    animation: ending-fade-in 1s ease 0.6s forwards;
+    opacity: 0;
+    animation-fill-mode: forwards;
+}
+
+#restart-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+}
+
+#restart-btn:active {
+    transform: scale(0.96);
+}
+
+@keyframes ending-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+    #dialog-box {
+        min-height: 140px;
+        padding: 20px 20px 16px 20px;
+    }
+
+    #dialog-text {
+        font-size: 1.05rem;
+        line-height: 1.7;
+    }
+
+    #dialog-indicator {
+        font-size: 0.8rem;
+    }
+
+    .choice-btn {
+        min-width: 260px;
+        max-width: 85vw;
+        padding: 14px 24px;
+        font-size: 1rem;
+    }
+
+    #choices-container {
+        gap: 16px;
+    }
+
+    #ending-gameover {
+        font-size: 2.2rem;
+    }
+
+    #ending-text {
+        font-size: 1.05rem;
+    }
+
+    #restart-btn {
+        padding: 12px 36px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    #dialog-box {
+        min-height: 120px;
+        padding: 16px 16px 12px 16px;
+    }
+
+    #dialog-text {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    .choice-btn {
+        min-width: 220px;
+        max-width: 90vw;
+        padding: 12px 20px;
+        font-size: 0.95rem;
+        border-radius: 10px;
+    }
+
+    #choices-container {
+        gap: 12px;
+    }
+
+    #ending-gameover {
+        font-size: 1.8rem;
+    }
+
+    #ending-text {
+        font-size: 0.95rem;
+    }
+}
